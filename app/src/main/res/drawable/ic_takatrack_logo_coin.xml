@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- Coin ring main visible arc (clipped neatly behind the two pie slices) -->
+    <path
+        android:pathData="M 366,346 A 146.5,146.5 0 1,1 294,148"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="21"
+        android:strokeLineCap="round" />
+    <!-- Small visible coin arc segment between top-right and bottom-right slices -->
+    <path
+        android:pathData="M 366,218 A 146.5,146.5 0 0,1 380,269"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="21"
+        android:strokeLineCap="round" />
+    <!-- Dollar symbol stem -->
+    <path
+        android:pathData="M 234,193 L 234,371"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="21"
+        android:strokeLineCap="round" />
+    <!-- Dollar symbol S-curve -->
+    <path
+        android:pathData="M 271,244 C 271,226 254,218 234,218 C 212,218 197,228 197,246 C 197,264 212,272 234,277 C 258,282 273,292 273,312 C 273,332 256,344 234,344 C 212,344 195,334 195,314"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="21"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

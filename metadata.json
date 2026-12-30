@@ -1,0 +1,6 @@
+{
+  "name": "TakaTrack",
+  "description": "Offline-first personal finance tracker in BDT with quick expenses, transfers, savings pace chart, loans ledger, and custom theme media.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">TakaTrack</string>
+    <string name="app_tagline">Offline BDT finance tracker</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_loans">Loans</string>
+    <string name="nav_profile">Profile</string>
+    <string name="cd_toggle_sfx">Toggle sound effects</string>
+    <string name="cd_toggle_music">Toggle ambient audio</string>
+    <string name="cd_add_money_to">Add money to %1$s</string>
+    <string name="cd_delete_entry">Delete entry</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_backspace">Backspace</string>
+    <string name="cd_swap_accounts">Swap accounts</string>
+    <string name="cd_background_theme">Custom background theme image</string>
+</resources>

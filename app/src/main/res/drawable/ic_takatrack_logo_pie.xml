@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- Top-right quarter pie slice -->
+    <path
+        android:pathData="M 300,14 L 300,210 L 496,210 A 196,196 0 0,0 300,14 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="22"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Bottom-right pie slice -->
+    <path
+        android:pathData="M 320,278 L 495,278 A 196,196 0 0,1 427,409 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="22"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Outer left budget arc wrapping around coin -->
+    <path
+        android:pathData="M 234,135 L 234,63 A 219,219 0 1,0 369,455 L 328,402"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="22"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
