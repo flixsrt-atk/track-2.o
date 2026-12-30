@@ -215,7 +215,7 @@ private fun TakaTrackAppShell(
                                         header = {
                                             TakaTrackLogo(
                                                 size = 38.dp,
-                                                contentDescription = "TakaTrack",
+                                                contentDescription = "Shafin's Expense Tracker",
                                                 modifier = Modifier.padding(vertical = 12.dp),
                                             )
                                         },
@@ -262,9 +262,11 @@ private fun TakaTrackAppShell(
                                                     }
                                                     Column {
                                                         Text(
-                                                            text = "TakaTrack",
-                                                            style = MaterialTheme.typography.titleLarge,
+                                                            text = "Shafin's Expense Tracker",
+                                                            style = MaterialTheme.typography.titleMedium,
                                                             fontWeight = FontWeight.SemiBold,
+                                                            maxLines = 1,
+                                                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                                                         )
                                                         Text(
                                                             text = "Offline BDT Ledger",

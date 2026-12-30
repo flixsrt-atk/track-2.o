@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">TakaTrack</string>
+    <string name="app_name">Shafin\'s Expense Tracker</string>
     <string name="app_tagline">Offline BDT finance tracker</string>
     <string name="nav_home">Home</string>
     <string name="nav_loans">Loans</string>

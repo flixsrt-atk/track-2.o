@@ -46,7 +46,7 @@ fun TakaTrackLogo(
     size: Dp = 36.dp,
     pieColor: Color = MaterialTheme.colorScheme.primary,
     coinColor: Color = MaterialTheme.colorScheme.onSurface,
-    contentDescription: String? = "TakaTrack logo",
+    contentDescription: String? = "Shafin's Expense Tracker logo",
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -119,7 +119,7 @@ fun LaunchSplashScreen(
                             setBackgroundColor(android.graphics.Color.TRANSPARENT)
                             scaleType = ImageView.ScaleType.FIT_CENTER
                             importantForAccessibility = ImageView.IMPORTANT_FOR_ACCESSIBILITY_YES
-                            contentDescription = "TakaTrack launch animation"
+                            contentDescription = "Shafin's Expense Tracker launch animation"
                             try {
                                 val source = ImageDecoder.createSource(context.resources, animRes)
                                 val drawable = ImageDecoder.decodeDrawable(source)
@@ -145,10 +145,11 @@ fun LaunchSplashScreen(
             Spacer(modifier = Modifier.height(14.dp))
 
             Text(
-                text = "TakaTrack",
-                style = MaterialTheme.typography.headlineMedium,
+                text = "Shafin's Expense Tracker",
+                style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onBackground,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 modifier = Modifier.alpha(textAlpha.value),
             )
             Spacer(modifier = Modifier.height(4.dp))

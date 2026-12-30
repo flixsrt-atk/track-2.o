@@ -82,8 +82,11 @@ import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.CloudUpload
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.clickable
+import coil.compose.AsyncImage
+import java.io.File
 import com.example.model.AccountBucket
 import com.example.model.AccountKind
 import com.example.model.ColorSource
@@ -538,7 +541,7 @@ fun ProfileScreen(
         // 5. Material 3 Appearance, Theme Media & Audio
         item(key = "theme_media") {
             TakaCard(hasThemeBg = hasThemeBg) {
-                Text("Appearance & Background", style = MaterialTheme.typography.titleMedium)
+                Text("Appearance, Theme & Music", style = MaterialTheme.typography.titleMedium)
                 Spacer(modifier = Modifier.height(12.dp))
 
                 val ctx = LocalContext.current
@@ -587,15 +590,27 @@ fun ProfileScreen(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
+                // 1. Custom Background Photo / Theme Upload
+                val photoPreviewFile = s.theme.photoPath?.let { File(it) }?.takeIf { it.exists() }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
+                    if (photoPreviewFile != null) {
+                        AsyncImage(
+                            model = photoPreviewFile,
+                            contentDescription = "Selected background photo preview",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(RoundedCornerShape(12.dp)),
+                        )
+                    }
                     Column(modifier = Modifier.weight(1f)) {
                         Text("Background Photo", style = MaterialTheme.typography.titleSmall)
                         Text(
-                            s.theme.photoName ?: "None selected (uses M3 canvas)",
+                            s.theme.photoName ?: "Upload your preferred theme image",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -616,7 +631,7 @@ fun ProfileScreen(
                         ) {
                             Icon(Icons.Rounded.Image, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(if (s.theme.photoPath != null) "Change" else "Choose")
+                            Text(if (s.theme.photoPath != null) "Change" else "Upload")
                         }
                         if (s.theme.photoPath != null) {
                             IconButton(onClick = onRemovePhoto) {
@@ -640,6 +655,97 @@ fun ProfileScreen(
                         onValueChange = onUpdatePhotoBlur,
                         valueRange = 0f..20f,
                     )
+                }
+
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = 10.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                )
+
+                // 2. Background Music (Loop) Upload
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(
+                                if (state.audioPlaying) MaterialTheme.colorScheme.primaryContainer
+                                else MaterialTheme.colorScheme.surfaceContainerHighest
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.AudioFile,
+                            contentDescription = null,
+                            tint = if (state.audioPlaying) MaterialTheme.colorScheme.onPrimaryContainer
+                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Background Music (Loop)", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            s.theme.audioName ?: "Upload MP3, M4A, or WAV track",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        FilledTonalButton(
+                            onClick = { audioPicker.launch(arrayOf("audio/*")) },
+                            shape = CircleShape,
+                            modifier = Modifier
+                                .height(48.dp)
+                                .testTag("pick_bg_audio_button"),
+                        ) {
+                            Icon(Icons.Rounded.AudioFile, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(if (s.theme.audioPath != null) "Change" else "Upload")
+                        }
+                        if (s.theme.audioPath != null) {
+                            IconButton(onClick = onRemoveAudio) {
+                                Icon(Icons.Rounded.DeleteOutline, contentDescription = "Remove background music", tint = MaterialTheme.colorScheme.error)
+                            }
+                        }
+                    }
+                }
+
+                if (s.theme.audioPath != null) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Button(
+                            onClick = onToggleAudioPlay,
+                            shape = CircleShape,
+                            modifier = Modifier
+                                .height(48.dp)
+                                .testTag("toggle_bg_audio_play_button"),
+                        ) {
+                            Icon(
+                                imageVector = if (state.audioPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                contentDescription = if (state.audioPlaying) "Pause background music" else "Play background music",
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(if (state.audioPlaying) "Pause" else "Play")
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("Music Volume (${(s.theme.audioVolume * 100).toInt()}%)", style = MaterialTheme.typography.labelSmall)
+                            Slider(
+                                value = s.theme.audioVolume,
+                                onValueChange = onUpdateAudioVolume,
+                                valueRange = 0f..1f,
+                            )
+                        }
+                    }
                 }
 
                 HorizontalDivider(

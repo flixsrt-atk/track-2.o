@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "TakaTrack"
+rootProject.name = "Shafin's Expense Tracker"
 
 include(":app")

@@ -112,8 +112,8 @@ fun RightMenuDrawerSheet(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "TakaTrack",
-                        style = MaterialTheme.typography.titleLarge,
+                        text = "Shafin's Expense Tracker",
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
